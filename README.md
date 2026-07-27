@@ -29,21 +29,8 @@ If you're not familiar with Poetry, please follow [these instructions](https://p
 Once you've installed Poetry, you can install the dependencies using the following command:
 
 ```shell
-$ poetry install
-```
-
-Then run the below command to activate the virtual environment.
-
-```shell
-$ poetry shell
-```
-
-#### Pip
-
-If you prefer using `pip`, you can create a virtual environment and then install the dependencies using the following command:
-
-```shell
-$ pip install -r requirements.txt
+ poetry env use 3.12
+ poetry install
 ```
 
 ## How To Run the Server
@@ -51,7 +38,7 @@ $ pip install -r requirements.txt
 To run the server, use the following command:
 
 ```shell
-$ uvicorn app.main:app --host localhost --port 8000 --reload
+poetry run uvicorn app.main:app --host localhost --port 8000 --reload
 ```
 
 This will spin up the server at `http://localhost:8000` with a local SQLite database `users.db`.
@@ -114,8 +101,13 @@ To delete a user by ID, send a DELETE request to `http://localhost:8000/api/user
 ## How To Run the Unit Tests
 To run the Unit Tests, from the root of the repo run
 ```shell
-$ pytest 
+ pytest 
 ```
+
+```shell
+poetry run pytest --cov=app --cov-report=html
+```
+
 
 This will spin up a test database in SQLite `test_db.db`, run the tests and then tear down the database. 
 

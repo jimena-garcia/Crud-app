@@ -26,3 +26,7 @@ app.include_router(user.router, tags=["Users"], prefix="/api/users")
 @app.get("/api/healthchecker")
 def root():
     return {"message": "The API is LIVE!!"}
+
+@app.get("/")
+def read_root():
+    return {"mensaje": "¡Mi API de usuarios está funcionando!"}
